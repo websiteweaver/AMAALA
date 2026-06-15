@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Seasons Resort AMAALA — Triple Bay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700;900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700;900&amp;display=swap');
+        
+        :root { --font-sans: 'Kanit', system-ui, sans-serif; }
+        body { font-family: 'Kanit', system-ui, sans-serif; }
+        
+        .video-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -2;
+        }
+        .hero-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(245,239,227,0.38) 0%, rgba(245,239,227,0.22) 35%, rgba(245,239,227,0.48) 72%, rgba(245,239,227,0.72) 100%);
+            z-index: -1; mix-blend-mode: multiply;
+        }
+        .vignette {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.02) 0%, rgba(28,28,30,0.42) 78%);
+            z-index: -1; pointer-events: none;
+        }
+        .headline { font-size: clamp(3.2rem, 7.2vw, 7.8rem); line-height: 0.82; letter-spacing: -4px; }
+        .nav-link { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-link:hover { color: #7D7E80; letter-spacing: 4px; }
+        .action-pill { transition: all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        .action-pill:hover { background-color: white; transform: scale(1.04); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+        .modal { animation: modalPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes modalPop { 0% { opacity: 0; transform: scale(0.8) translateY(60px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        .section-header { font-size: 3.2rem; line-height: 1; }
+        .scroll-prompt { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
+        .leaf-icon { animation: leafSpin 25s linear infinite; }
+        @keyframes leafSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-[#F5EFE3] text-[#1C1C1E] overflow-x-hidden">
+    <!-- Video Background -->
+    <div class="fixed inset-0 z-0 hero-video-container">
+        <video id="hero-video" autoplay loop muted playsinline class="video-bg" poster="https://picsum.photos/id/1015/2000/1200">
+            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260511_131941_d136af49-e243-493a-be14-6ff3f24e09e6.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="vignette"></div>
+    </div>
+
+    <div class="relative z-10 min-h-screen flex flex-col">
+        <!-- NAVBAR -->
+        <nav class="flex items-center justify-between px-8 md:px-12 pt-8 pb-6 text-[#1C1C1E] bg-white/70 backdrop-blur-md border-b border-white/60 sticky top-0 z-50">
+            <div onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-center gap-x-3 cursor-pointer">
+                <div class="text-3xl font-black tracking-[-2px]">FOUR SEASONS</div>
+                <div class="w-2 h-2 rounded-full bg-[#1C1C1E]"></div>
+            </div>
+            <div class="hidden md:flex items-center gap-x-10 text-xs font-light tracking-[3px] uppercase">
+                <a onclick="smoothScrollTo('sanctuary');return false" class="nav-link cursor-pointer">THE SANCTUARY</a>
+                <a onclick="smoothScrollTo('wellness');return false" class="nav-link cursor-pointer">WELLNESS PROTOCOLS</a>
+                <a onclick="smoothScrollTo('residences');return false" class="nav-link cursor-pointer">RESIDENCES</a>
+                <a onclick="showModal();return false" class="nav-link cursor-pointer">INQUIRE</a>
+            </div>
+            <div onclick="showModal()" class="md:hidden px-6 py-2.5 text-xs border border-[#1C1C1E]/70 rounded-3xl flex items-center gap-x-2 hover:bg-white transition-colors cursor-pointer">
+                <span class="font-light">INQUIRE</span>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <div class="flex-1 flex items-center justify-center relative px-6 pt-12">
+            <div class="max-w-screen-xl mx-auto text-center">
+                <div class="flex items-center justify-center gap-x-6 mb-8 opacity-75">
+                    <div class="h-px w-16 bg-[#1C1C1E]"></div>
+                    <i class="fa-solid fa-leaf text-2xl leaf-icon text-[#1C1C1E]"></i>
+                    <div class="h-px w-16 bg-[#1C1C1E]"></div>
+                </div>
+                <h1 class="headline font-black uppercase text-[#1C1C1E] leading-none tracking-[-3px]">
+                    BRIDGE TO<br>REGENERATION
+                </h1>
+                <div class="inline-flex items-center gap-x-3 mt-8 bg-white/70 backdrop-blur-md px-8 py-3 rounded-3xl border border-[#1C1C1E]/20 text-xs tracking-[2.5px] font-light">
+                    <div class="w-2 h-2 bg-emerald-700 rounded-full animate-pulse"></div>
+                    AMAALA • TRIPLE BAY
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="absolute bottom-12 left-0 right-0 px-8 md:px-12 z-30 flex flex-col md:flex-row justify-between items-end gap-y-8">
+            <div class="max-w-xs">
+                <div class="uppercase text-[10px] tracking-[2.5px] font-light text-[#7D7E80]">
+                    AMAALA TRIPLE BAY // RED SEA ECO-SYSTEM
+                </div>
+                <div class="text-[#7D7E80] text-sm leading-tight tracking-wide mt-3">
+                    REDEFINING THE TRAJECTORY OF PERSONAL LONGEVITY
+                </div>
+                <div class="mt-8 flex items-center gap-x-3 text-[#1C1C1E]/50 text-xs">
+                    <i class="fa-solid fa-compass text-base"></i>
+                    <span>26° 51' 14" N &nbsp;&nbsp; 35° 58' 41" E</span>
+                </div>
+            </div>
+            <button onclick="showModal()" class="action-pill group flex items-center gap-x-5 pl-8 pr-4 py-5 border-2 border-[#1C1C1E]/80 bg-white rounded-[2.75rem] text-sm font-light tracking-widest hover:border-[#1C1C1E]">
+                <span class="uppercase">Explore Triple Bay</span>
+                <div class="w-12 h-12 bg-[#1C1C1E] text-white rounded-3xl flex items-center justify-center transition-all group-active:rotate-45">
+                    <i class="fa-solid fa-arrow-right text-lg"></i>
+                </div>
+            </button>
+        </div>
+
+        <div onclick="document.getElementById('sanctuary').scrollIntoView({ behavior: 'smooth' })" class="absolute bottom-8 left-1/2 flex flex-col items-center cursor-pointer z-30 scroll-prompt">
+            <div class="text-[10px] font-light tracking-[2px] text-[#1C1C1E]/40 mb-1">SCROLL TO DISCOVER</div>
+            <i class="fa-solid fa-chevron-down text-[#1C1C1E]/30 text-xl"></i>
+        </div>
+
+        <div onclick="toggleVideo()" class="absolute bottom-8 right-8 z-40 hidden md:flex items-center gap-x-3 bg-white/80 hover:bg-white px-5 h-10 rounded-3xl border border-[#1C1C1E]/30 cursor-pointer transition-all active:scale-95 shadow">
+            <div id="video-dot" class="w-3 h-3 bg-[#1C1C1E] rounded-full transition-all"></div>
+            <div class="text-xs font-light tracking-widest text-[#1C1C1E]/60">CINEMATIC</div>
+        </div>
+    </div>
+
+    <!-- CONTENT SECTIONS -->
+    <div class="relative z-20 bg-[#F5EFE3]">
+        <div id="sanctuary" class="min-h-screen pt-20 px-6 md:px-12 flex items-center">
+            <div class="max-w-screen-2xl mx-auto grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-12">
+                        <div class="uppercase text-xs tracking-widest text-[#7D7E80]">THE ECO SANCTUARY</div>
+                        <div class="section-header font-black tracking-tighter text-[#1C1C1E] mt-3 leading-none">A LIVING<br>ECOSYSTEM</div>
+                        <div class="h-px w-20 bg-[#1C1C1E] my-10"></div>
+                        <p class="text-[#7D7E80] max-w-xs text-[15.2px]">14,000 acres of protected Red Sea coastline. Where desert meets ocean in perfect harmony. Your personal regeneration journey begins here.</p>
+                        <button onclick="showModal()" class="mt-12 group flex items-center gap-x-4 text-sm tracking-widest border-b pb-1 border-[#1C1C1E]/70 hover:border-[#1C1C1E]">
+                            <span>BEGIN YOUR JOURNEY</span> 
+                            <i class="fa-solid fa-arrow-right transition group-hover:translate-x-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="md:col-span-7">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-[#EDE4D6] aspect-video md:aspect-[16/13]">
+                        <img src="https://picsum.photos/id/1015/1800/1200" alt="AMAALA Triple Bay" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/70"></div>
+                        <div class="absolute bottom-0 left-0 p-8 md:p-12 text-white">
+                            <div class="flex items-center gap-x-3 text-xs tracking-[2px] opacity-75 mb-3">
+                                <div class="flex-1 h-px bg-white"></div>TRIPLE BAY PRESERVE<div class="flex-1 h-px bg-white"></div>
+                            </div>
+                            <div class="text-4xl font-light tracking-tight leading-none">Where time slows.<br>Nature heals.</div>
+                        </div>
+                        <div class="absolute top-8 right-8 bg-white/95 text-[#1C1C1E] text-xs px-6 py-4 rounded-2xl shadow-inner">
+                            <div class="flex items-center gap-x-4">
+                                <div class="text-center"><div class="text-emerald-600 text-4xl font-light">98</div><div class="text-[10px] tracking-widest -mt-1">RECOVERY</div></div>
+                                <i class="fa-solid fa-leaf text-5xl text-emerald-700"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="wellness" class="bg-[#1C1C1E] text-[#F5EFE3] py-24 px-6 md:px-12">
+            <div class="max-w-screen-2xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between gap-y-8 border-b border-white/10 pb-8">
+                    <div>
+                        <div class="uppercase text-xs tracking-widest text-emerald-300">WELLNESS PROTOCOLS</div>
+                        <div class="text-6xl md:text-7xl font-black tracking-tighter text-white mt-1">LONGEVITY<br>REIMAGINED</div>
+                    </div>
+                    <div class="max-w-xs text-[#A3A3A3] text-[15px] self-end">Evidence-based therapies developed in partnership with the world's foremost longevity researchers.</div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 mt-16">
+                    <div class="group bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-emerald-300/60 transition-all">
+                        <div class="text-emerald-400 text-xs font-medium tracking-[1.5px]">−74% INFLAMMATION</div>
+                        <div class="text-3xl font-semibold tracking-tight mt-6 leading-none">OCEANIC<br>CRYOTHERAPY</div>
+                        <div class="mt-8 text-[#A3A3A3] text-sm leading-relaxed">Submersion therapy using 3.8°C Red Sea water drawn from 40 meters depth.</div>
+                        <div class="mt-12 pt-8 border-t border-white/10 text-xs flex justify-between items-center"><span class="text-white/40">01 • DEEP BLUE PROTOCOL</span><span onclick="showModal()" class="cursor-pointer hover:text-white">DETAILS →</span></div>
+                    </div>
+                    <div class="group bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-emerald-300/60 transition-all">
+                        <div class="text-emerald-400 text-xs font-medium tracking-[1.5px]">4.1× CELL REPAIR</div>
+                        <div class="text-3xl font-semibold tracking-tight mt-6 leading-none">BIO-IDENTICAL<br>HORMONE RESET</div>
+                        <div class="mt-8 text-[#A3A3A3] text-sm leading-relaxed">Precision calibrated protocols based on 87 individual biomarkers.</div>
+                        <div class="mt-12 pt-8 border-t border-white/10 text-xs flex justify-between items-center"><span class="text-white/40">02 • CELLULAR OPTIMIZATION</span><span onclick="showModal()" class="cursor-pointer hover:text-white">DETAILS →</span></div>
+                    </div>
+                    <div class="group bg-white/5 border border-white/10 p-8 rounded-3xl hover:border-emerald-300/60 transition-all">
+                        <div class="text-emerald-400 text-xs font-medium tracking-[1.5px]">41% DEEPER SLEEP</div>
+                        <div class="text-3xl font-semibold tracking-tight mt-6 leading-none">DEEP SEA<br>PRESSURE CHAMBER</div>
+                        <div class="mt-8 text-[#A3A3A3] text-sm leading-relaxed">Simulated 18-meter dive to activate mitochondrial and cellular repair.</div>
+                        <div class="mt-12 pt-8 border-t border-white/10 text-xs flex justify-between items-center"><span class="text-white/40">03 • HYPERBARIC REGENERATION</span><span onclick="showModal()" class="cursor-pointer hover:text-white">DETAILS →</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="residences" class="px-6 md:px-12 py-20">
+            <div class="max-w-screen-2xl mx-auto">
+                <div class="text-center">
+                    <div class="mx-auto w-14 h-px bg-[#1C1C1E]/30 mb-6"></div>
+                    <div class="uppercase text-xs tracking-widest text-[#7D7E80]">PRIVATE RESIDENCES</div>
+                    <div class="text-6xl font-black tracking-tighter mt-4">OWN YOUR<br>REGENERATION</div>
+                </div>
+                <div class="grid md:grid-cols-5 gap-6 mt-20">
+                    <div class="md:col-span-3 bg-white rounded-3xl overflow-hidden border border-[#EDE4D6] shadow-xl">
+                        <div class="h-96 relative">
+                            <img src="https://picsum.photos/id/1016/1400/900" alt="Ocean Cliff Villa" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute top-0 inset-x-0 h-2/3 bg-gradient-to-b from-black/30 to-transparent"></div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between">
+                                <div>
+                                    <div class="font-semibold text-2xl tracking-tight">OCEAN CLIFF VILLA</div>
+                                    <div class="text-xs text-[#7D7E80]">4,200 SQ.FT • PRIVATE BEACH</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs text-[#7D7E80] tracking-widest">FROM</div>
+                                    <div class="text-5xl font-light text-[#1C1C1E] tracking-tighter">38M</div>
+                                </div>
+                            </div>
+                            <p class="mt-8 text-sm text-[#7D7E80]">Suspended 14 meters above the Red Sea with 270° panoramic views. Biophilic design that merges architecture with the natural environment.</p>
+                            <button onclick="showModal()" class="mt-10 text-xs w-full py-6 border border-[#1C1C1E] hover:bg-[#1C1C1E] hover:text-white transition-all tracking-widest">RESERVE YOUR VILLA</button>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 flex flex-col gap-6">
+                        <div class="flex-1 bg-[#1C1C1E] text-white rounded-3xl p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="uppercase text-xs text-emerald-400 tracking-widest">SIGNATURE COLLECTION</div>
+                                <div class="text-4xl font-light tracking-tight leading-none mt-6">Only three private residences remain in the inaugural collection.</div>
+                            </div>
+                            <div class="mt-auto pt-8 border-t border-white/20 text-xs grid grid-cols-2 gap-y-8">
+                                <div>1,800<br><span class="text-white/40">ACRES PRIVATE RESERVE</span></div>
+                                <div>41°<br><span class="text-white/40">ANNUAL AVERAGE</span></div>
+                            </div>
+                        </div>
+                        <div onclick="showModal()" class="flex-1 border-2 border-dashed border-[#1C1C1E]/30 hover:border-[#1C1C1E] transition-all rounded-3xl p-8 flex flex-col justify-center items-center text-center cursor-pointer">
+                            <i class="fa-solid fa-plus text-4xl mb-6 text-[#1C1C1E]/40"></i>
+                            <div class="uppercase text-xs tracking-widest">Discover the remaining collection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#1C1C1E] text-white py-28 px-6 relative overflow-hidden">
+            <div class="max-w-2xl mx-auto text-center relative z-10">
+                <div class="text-emerald-300 text-xs tracking-[3.5px]">RED SEA, SAUDI ARABIA</div>
+                <div class="text-[4.2rem] md:text-[5.2rem] font-black tracking-[-3px] leading-none mt-3">YOUR NEXT CHAPTER<br>BEGINS HERE</div>
+                <button onclick="showModal()" class="mt-12 mx-auto flex items-center gap-x-6 bg-white hover:bg-amber-100 text-[#1C1C1E] text-sm font-light tracking-widest px-14 py-7 rounded-3xl transition-all active:scale-[0.985]">
+                    REQUEST A PRIVATE VIEWING <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <div class="mt-16 text-xs text-white/30 tracking-widest">ESTABLISHED 2025 • BY INVITATION ONLY</div>
+            </div>
+            <div class="absolute bottom-6 right-8 text-[18rem] font-black text-white/5 pointer-events-none select-none">FS</div>
+        </div>
+
+        <footer class="bg-[#1C1C1E] text-white/50 py-8 px-8 text-xs flex flex-col md:flex-row justify-between items-center gap-y-4">
+            <div>© FOUR SEASONS AMAALA TRIPLE BAY 2025</div>
+            <div class="flex gap-x-8">
+                <a href="#" class="hover:text-white/90 transition-colors">PRIVACY POLICY</a>
+                <a href="#" class="hover:text-white/90 transition-colors">LEGAL</a>
+                <a href="#" class="hover:text-white/90 transition-colors">CONTACT</a>
+            </div>
+            <div class="flex items-center gap-x-2 text-emerald-300">
+                <i class="fa-solid fa-leaf"></i>
+                <span class="text-xs tracking-widest text-white/30">POWERED BY NATURE</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- LUXURY MODAL -->
+    <div onclick="if(event.target.id === 'modal-backdrop') hideModal()" id="modal-backdrop" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[9999] p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="relative h-80">
+                <img src="https://picsum.photos/id/1015/1800/1200" class="w-full h-full object-cover" alt="Triple Bay">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/30 to-black/75"></div>
+                <div class="absolute top-8 left-8 text-white">
+                    <div class="flex items-center text-xs tracking-widest gap-x-2"><span class="px-4 py-1 border border-white/60 rounded-3xl">PRIVATE JOURNEY</span></div>
+                    <div class="text-5xl font-light tracking-tighter mt-4">TRIPLE BAY</div>
+                    <div class="text-xs text-white/70">RED SEA ECO-SANCTUARY</div>
+                </div>
+                <button onclick="hideModal()" class="absolute top-8 right-8 w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-[#1C1C1E] hover:rotate-90 transition-transform"><i class="fa-solid fa-xmark"></i></button>
+                <div class="absolute bottom-8 left-8 bg-white text-[#1C1C1E] text-xs px-5 py-2.5 rounded-3xl flex items-center gap-x-2 shadow">
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></div>
+                    <span class="font-medium">4 DAYS REMAINING IN 2026</span>
+                </div>
+            </div>
+            <div class="p-10">
+                <div class="max-w-md">
+                    <h3 class="text-4xl font-semibold tracking-tighter leading-none">An invitation to the future of human potential.</h3>
+                    <p class="mt-6 text-[#7D7E80]">Four nights of bespoke regenerative programming at the edge of the Red Sea. Limited to six guests per expedition.</p>
+                </div>
+                <div class="my-12 border-t border-b border-[#1C1C1E]/10 py-8 grid grid-cols-2 gap-x-12 text-sm">
+                    <div class="space-y-6">
+                        <div class="flex gap-x-4"><i class="fa-solid fa-plane text-lg mt-px text-emerald-700"></i><div><div class="font-medium text-[#1C1C1E]">Private seaplane transfer</div><div class="text-xs text-[#7D7E80]">Jeddah → AMAALA</div></div></div>
+                        <div class="flex gap-x-4"><i class="fa-solid fa-water text-lg mt-px text-emerald-700"></i><div><div class="font-medium text-[#1C1C1E]">Daily marine biologist dive</div><div class="text-xs text-[#7D7E80]">Coral restoration experience</div></div></div>
+                        <div class="flex gap-x-4"><i class="fa-solid fa-heart-pulse text-lg mt-px text-emerald-700"></i><div><div class="font-medium text-[#1C1C1E]">Complete longevity panel</div><div class="text-xs text-[#7D7E80]">87 biomarkers analyzed on-site</div></div></div>
+                    </div>
+                    <div>
+                        <div class="text-xs uppercase text-[#7D7E80] tracking-widest mb-1">Your investment</div>
+                        <div class="text-[52px] font-light text-[#1C1C1E] tracking-tighter leading-none">185,000 USD</div>
+                        <div class="text-xs text-[#7D7E80]">PER COUPLE • ALL INCLUSIVE</div>
+                        <button onclick="submitInquiry();hideModal()" class="mt-10 block w-full py-6 text-center bg-[#1C1C1E] text-white text-xs tracking-[2px] rounded-2xl hover:bg-black transition-colors">SECURE MY PLACE</button>
+                    </div>
+                </div>
+                <div class="text-center text-[10px] text-[#7D7E80]">Only 14 expeditions will take place in 2026. This is a once in a lifetime opportunity.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function initializeTailwind() {
+            tailwind.config = { content: [], theme: { extend: { fontFamily: { sans: ['Kanit', 'system_ui', 'sans-serif'] } } } };
+        }
+        let isVideoPlaying = true;
+        const video = document.getElementById('hero-video');
+        const videoDot = document.getElementById('video-dot');
+        
+        function toggleVideo() {
+            if (!video) return;
+            if (isVideoPlaying) {
+                video.pause();
+                videoDot.classList.add('!bg-transparent', 'border-2', 'border-[#1C1C1E]');
+                videoDot.style.width = '13px'; videoDot.style.height = '13px';
+            } else {
+                video.play();
+                videoDot.classList.remove('!bg-transparent', 'border-2', 'border-[#1C1C1E]');
+                videoDot.style.width = '12px'; videoDot.style.height = '12px';
+            }
+            isVideoPlaying = !isVideoPlaying;
+        }
+        
+        function showModal() {
+            const modal = document.getElementById('modal-backdrop');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hideModal() {
+            const modal = document.getElementById('modal-backdrop');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+            document.body.style.overflow = 'visible';
+        }
+        
+        function submitInquiry() {
+            const notif = document.createElement('div');
+            notif.style.cssText = `position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#111111;color:#fff;padding:18px 32px;border-radius:9999px;font-size:13.5px;box-shadow:0 25px 50px -12px rgb(0 0 0);z-index:99999;white-space:nowrap;display:flex;align-items:center;gap:14px;font-family:'Kanit',system-ui,sans-serif;`;
+            notif.innerHTML = `Thank you. Our Private Client Director will contact you within the next 24 hours.<i onclick="this.parentElement.remove()" class="fa-solid fa-xmark cursor-pointer ml-6 text-lg"></i>`;
+            document.body.appendChild(notif);
+            setTimeout(() => { if (notif && notif.parentElement) notif.remove(); }, 4800);
+        }
+        
+        function smoothScrollTo(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const navHeight = 90;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.scrollY - navHeight;
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            }
+        }
+        
+        function handleKeys(e) {
+            if (e.metaKey && e.key === "k") { e.preventDefault(); const modal = document.getElementById('modal-backdrop'); if (modal.classList.contains('hidden')) showModal(); else hideModal(); }
+            if (e.key === "Escape") { const modal = document.getElementById('modal-backdrop'); if (!modal.classList.contains('hidden')) hideModal(); }
+        }
+        
+        function handleScroll() {
+            const nav = document.querySelector('nav');
+            if (!nav) return;
+            if (window.scrollY > 120) {
+                nav.style.background = 'rgba(245, 239, 227, 0.96)';
+                nav.style.backdropFilter = 'blur(16px)';
+            } else {
+                nav.style.background = 'rgba(255,255,255,0.7)';
+            }
+        }
+        
+        function initialize() {
+            initializeTailwind();
+            if (video) video.play().catch(() => {});
+            window.addEventListener('scroll', handleScroll);
+            document.addEventListener('keydown', handleKeys);
+            const hero = document.querySelector('.flex-1');
+            if (hero) hero.addEventListener('click', (e) => { if (!e.target.closest('button') && !e.target.closest('nav') && Math.random() > 0.7) toggleVideo(); });
+            console.log('%c✓ Four Seasons AMAALA Triple Bay — Ultra Luxury Experience ready', 'font-family:monospace; color:#7D7E80; font-size:10px');
+        }
+        window.onload = initialize;
+    </script>
+</body>
+</html>
